@@ -15,7 +15,11 @@ self.addEventListener('install', (event) => {
   // 파일 하나가 없어도 설치는 끝나게, 하나씩 담는다.
   event.waitUntil(caches.open(CACHE)
     .then((cache) => Promise.all(SHELL.map((url) => cache.add(url).catch(() => null))))
-    .then(() => self.skipWaiting()));
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
