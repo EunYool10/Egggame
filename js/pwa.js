@@ -8,13 +8,76 @@
   const standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let prompt = null;
+  let registration = null;
+  let promptedVersion = '';
+  let applyAfterControllerChange = false;
 
   // 서비스 워커: 설치와 오프라인 플레이에 필요하다. 쓸 수 없는 환경이면 조용히 넘어간다.
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => {
-      try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* 무시 */ }
+      try {
+        navigator.serviceWorker.register('sw.js').then((reg) => {
+          registration = reg;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (applyAfterControllerChange) window.location.reload();
+          });
+          reg.addEventListener('updatefound', () => {
+            const worker = reg.installing;
+            if (!worker) return;
+            worker.addEventListener('statechange', () => {
+              if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                offerUpdate(window.META.version);
+              }
+            });
+          });
+          if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(window.META.version);
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') reg.update().catch(() => {});
+          });
+        }).catch(() => {});
+      } catch (e) { /* 무시 */ }
     });
   }
+
+  function offerUpdate(version) {
+    if (!/^[0-9A-Za-z.-]{1,32}$/.test(version) || promptedVersion === version) return;
+    promptedVersion = version;
+    window.UI.modal({
+      title: '새 버전이 있어요',
+      body: `<p>계란이의 모험 <b>v${version}</b>을 사용할 수 있어요.</p><p class="hint">지금 업데이트하면 현재 화면을 새로 불러와요.</p>`,
+      actions: [
+        { label: '나중에' },
+        { label: '지금 업데이트', primary: true, run: () => {
+          if (registration && registration.waiting) {
+            applyAfterControllerChange = true;
+            registration.waiting.postMessage('SKIP_WAITING');
+          }
+          else window.location.reload();
+        } },
+      ],
+    });
+  }
+
+  let checkingVersion = false;
+  async function checkVersion() {
+    if (checkingVersion || document.visibilityState === 'hidden') return;
+    checkingVersion = true;
+    try {
+      const url = new URL('js/meta.js', document.baseURI);
+      url.searchParams.set('_update_check', String(Date.now()));
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) return;
+      const source = await response.text();
+      const version = source.match(/version:\s*['"]([^'"]+)['"]/);
+      if (version && version[1] !== window.META.version) offerUpdate(version[1]);
+    } catch { /* 연결되지 않았으면 다음 확인 때 다시 시도한다. */ }
+    finally { checkingVersion = false; }
+  }
+  window.setInterval(checkVersion, 30 * 60_000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkVersion();
+  });
+  window.addEventListener('load', checkVersion, { once: true });
 
   const show = (on) => { btn.hidden = !on || standalone(); };
   show(ios && !standalone());
