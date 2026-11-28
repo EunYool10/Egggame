@@ -79,7 +79,7 @@ window.Account = (() => {
     'auth/popup-closed-by-user': null,
     'auth/cancelled-popup-request': null,
     'auth/user-cancelled': null,
-    'auth/unauthorized-domain': '이 주소에서는 아직 로그인을 쓸 수 없어요. egggame.onrender.com에서 로그인해 주세요.',
+    'auth/unauthorized-domain': '이 주소에서는 아직 로그인을 쓸 수 없어요. eunyool10.github.io/Egggame에서 로그인해 주세요.',
     'auth/operation-not-allowed': 'Google 로그인이 아직 켜져 있지 않아요. 관리자에게 알려 주세요.',
     'auth/configuration-not-found': 'Google 로그인이 아직 켜져 있지 않아요. 관리자에게 알려 주세요.',
     'auth/network-request-failed': '인터넷 연결이 불안정해요. 잠시 뒤 다시 시도해 주세요.',
@@ -96,7 +96,7 @@ window.Account = (() => {
       await load();
     } catch (err) {
       setState('unavailable');
-      UI.toast('로그인 기능을 불러오지 못했어요. 인터넷 연결을 확인하거나 egggame.onrender.com에서 열어 주세요.');
+      UI.toast('로그인 기능을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
       return;
     }
     const provider = new fb.A.GoogleAuthProvider();
@@ -278,7 +278,7 @@ window.Account = (() => {
     const box = $('account');
     if (!box) return;
     if (state === 'unavailable') {
-      box.innerHTML = '<span class="who">이 화면에서는 로그인을 쓸 수 없어요<small>egggame.onrender.com에서 로그인할 수 있어요</small></span>';
+      box.innerHTML = '<span class="who">이 화면에서는 로그인을 쓸 수 없어요<small>eunyool10.github.io/Egggame에서 로그인할 수 있어요</small></span>';
     } else if (state === 'loading') {
       box.innerHTML = '<span class="who">로그인 확인 중…</span>';
     } else if (state === 'user' && user) {

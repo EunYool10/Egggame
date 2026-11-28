@@ -630,7 +630,7 @@
     const tiles = [['log', '지난 이야기'], ['bag', `가방·친구 <small>${st.bag.length + st.friends.length}</small>`], ['help', '플레이 가이드'], ['settings', '설정']];
     const body = UI.modal({
       title: '잠깐 멈춤',
-      body: `<div class="pause-head" data-era="${s.id}"><span class="era-pill">${esc(UI.storyLabel(s))}</span>` +
+      body: `<div class="pause-head" data-era="${s.id}"><span class="era-mark">${esc(UI.storyLabel(s))}</span>` +
         `<b>「${esc(s.title)}」</b><small>${sc.ch || 1}장 · ${esc(sc.place || '')}</small></div>` +
         `<dl class="pause-stats"><div><dt>온기</dt><dd class="${st.t >= READY_TEMP ? 'hot' : ''}">${st.t.toFixed(1)}℃</dd></div>` +
         `<div><dt>껍질의 금</dt><dd class="${st.c ? 'bad' : ''}">${st.c} / ${MAX_CRACK}</dd></div>` +
