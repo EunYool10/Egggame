@@ -36,9 +36,9 @@ Node.js가 있다면 `npm start`로 http://localhost:3000 에서 띄울 수도 �
 | 사운드 | Web Audio API, 효과음과 배경 음악 실시간 합성 |
 | 저장 | Web Storage API (localStorage) |
 | 웹 API | Web Share API · Clipboard API (결과 공유) · Vibration API (진동) |
-| 글꼴 | Google Fonts (Jua · Gowun Batang · Gowun Dodum, SIL Open Font License) |
-| 서버 | Node.js 내장 http 모듈, 외부 패키지 없음 |
-| 배포 | GitHub · Render |
+| 글꼴 | 카페24 쑥쑥 (제목) · 마루 부리 (본문, SIL Open Font License) · SUIT (화면 글자, SIL Open Font License), 눈누 CDN으로 불러옴 |
+| 서버 | 없음 (정적 사이트). 내 컴퓨터에서 확인할 때만 Node.js 내장 http 모듈로 띄움 |
+| 배포 | GitHub Pages (GitHub Actions) |
 | 개발 도구 | Visual Studio Code · Git |
 
 프레임워크, 라이브러리, 빌드 도구 없이 만든 정적 웹앱입니다. 음원 파일 없이 소리는 Web Audio로, 계란이와 배경 그림은 SVG로 코드에서 만듭니다. (이미지 파일은 마스코트·아이콘과 '다른 앱' 아이콘뿐입니다.)
@@ -80,28 +80,13 @@ node -e "console.log(require('crypto').createHash('sha256').update('egggame:' + 
 
 관리자 기능은 게임 화면 안에서만 동작하고, 다른 사람의 기록에는 접근할 수 없습니다.
 
-## Render 배포
+## 배포 (GitHub Pages)
 
-main 브랜치에 푸시하면 Render가 자동으로 다시 배포합니다. 서비스는 아래 두 방식 중 하나로 만듭니다.
+주소: https://eunyool10.github.io/Egggame/
 
-**Static Site (추천)**: 무료 플랜에서도 잠들지 않아 바로 열립니다.
-Render 대시보드 → New + → Blueprint → `EunYool10/Egggame` → Apply. `render.yaml` 설정이 그대로 적용됩니다.
-직접 만들 때는 New + → Static Site에서 아래처럼 입력합니다.
+main 브랜치에 푸시하면 `.github/workflows/pages.yml`이 게임 파일(`index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `icons/`, `img/`)만 모아 GitHub Pages에 올립니다. 1~2분 뒤 반영되고, 서버가 잠들지 않아 바로 열립니다. 게임에 새 루트 파일을 추가하면 워크플로의 복사 목록에도 넣어 주세요.
 
-| 설정 | 값 |
-| --- | --- |
-| Build Command | `mkdir -p dist && cp -r index.html css js icons img dist/` |
-| Publish Directory | `dist` |
-
-**Web Service**: 무료 플랜은 15분 동안 접속이 없으면 잠들고, 깨어나는 데 50초쯤 걸립니다.
-
-| 설정 | 값 |
-| --- | --- |
-| Language | Node |
-| Build Command | `npm install` |
-| Start Command | `npm start` |
-
-`server.mjs`는 의존성 없는 정적 파일 서버로, 게임 파일(`index.html`, `css/`, `js/`, `icons/`, `img/`)만 내보냅니다. 상태 확인 주소는 `/healthz`입니다.
+내 컴퓨터에서 확인할 때는 `npm start`(`server.mjs`, 의존성 없는 정적 파일 서버)로 띄우고 http://localhost:3000 을 엽니다. `render.yaml`은 예전 Render 배포 설정으로, 지금은 쓰지 않습니다.
 
 ## 게임 방법
 
@@ -164,8 +149,9 @@ Render 대시보드 → New + → Blueprint → `EunYool10/Egggame` → Apply. `
 | `firestore.rules`, `firebase.json`, `.firebaserc` | Firestore 보안 규칙과 Firebase 프로젝트 설정 |
 | `css/base.css`, `css/game.css`, `css/admin.css` | 화면 디자인 (라이트/다크 테마, 시대별 색, 미니게임, 관리자 뷰어) |
 | `img/apps/` | '다른 앱' 카드 아이콘 (각 앱의 파비콘 사본) |
-| `render.yaml` | Render Static Site 배포 설정 (Blueprint) |
-| `server.mjs`, `package.json` | Render Web Service용 · 로컬 확인용 정적 파일 서버 |
+| `.github/workflows/pages.yml` | GitHub Pages 배포 (게임 파일만 올림) |
+| `server.mjs`, `package.json` | 로컬 확인용 정적 파일 서버 |
+| `render.yaml` | 예전 Render 배포 설정 (지금은 쓰지 않음) |
 
 ## 장면 추가하기
 

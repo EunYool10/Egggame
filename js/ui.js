@@ -228,26 +228,14 @@ window.UI = (() => {
       title: e.title,
       wide: true,
       body: `<div class="intro-art" data-era="${s.id}"><span class="backdrop" aria-hidden="true">${Art.scene(e.bg || s.bg)}</span>` +
-        `<span class="egg">${endingArt(e)}</span><span class="era-pill">${esc(storyLabel(s))} · 엔딩 ${pad(no.n)}</span></div>` +
+        `<span class="egg">${endingArt(e)}</span></div>` +
+        `<p class="intro-cap era-mark" data-era="${s.id}">${esc(storyLabel(s))} · 엔딩 ${pad(no.n)}</p>` +
         `<p class="detail-kind" data-kind="${e.kind}"><span class="kd">${KIND[e.kind]}</span>${rec ? ` · ${rec.n}번 봤어요` : ' · 관리자 열람'}</p>` +
         `<div class="intro-text">${plainLines(e.text, s).map((p) => `<p>${esc(p)}</p>`).join('')}</div>`,
     });
   }
 
   // ---------- 타이틀 ----------
-  const ICONS = {
-    book: '<path d="M4 6 C8 4 12 4 16 6 V26 C12 24 8 24 4 26 Z M16 6 C20 4 24 4 28 6 V26 C24 24 20 24 16 26"/>',
-    closet: '<path d="M16 6 a3 3 0 1 1 3 3 c-2 0 -3 1 -3 3 L4 22 H28 L16 12"/><path d="M6 22 V26 H26 V22"/>',
-    help: '<circle cx="16" cy="16" r="12"/><path d="M12 12 a4 4 0 1 1 6 3.5 c-1.5 1 -2 2 -2 3.5"/><circle cx="16" cy="23" r="0.8"/>',
-    credits: '<path d="M16 4 l3.5 7.5 8 1 -6 5.5 1.6 8 -7.1 -4 -7.1 4 1.6 -8 -6 -5.5 8 -1 Z"/>',
-    apps: '<rect x="5" y="5" width="9" height="9" rx="2.5"/><rect x="18" y="5" width="9" height="9" rx="2.5"/><rect x="5" y="18" width="9" height="9" rx="2.5"/><rect x="18" y="18" width="9" height="9" rx="2.5"/>',
-  };
-  const icon = (k) => `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${ICONS[k]}</svg>`;
-  $('btnBook').insertAdjacentHTML('afterbegin', icon('book'));
-  $('btnCloset').insertAdjacentHTML('afterbegin', icon('closet'));
-  $('btnHelp').insertAdjacentHTML('afterbegin', icon('help'));
-  $('btnCredits').insertAdjacentHTML('afterbegin', icon('credits'));
-  $('btnApps').insertAdjacentHTML('afterbegin', icon('apps'));
 
   function renderTitle() {
     const skin = currentSkin();
@@ -257,7 +245,7 @@ window.UI = (() => {
     const run = Store.loadRun();
     const scene = run && S.scenes[run.node];
     $('btnContinue').hidden = !scene;
-    $('btnAdmin').hidden = !window.App.adminAccount;
+    $('adminRow').hidden = !window.App.adminAccount;
     if (scene) {
       const s = storyOf(runStory(run));
       $('continueInfo').textContent = `${storyLabel(s)} · ${scene.ch}장 ${scene.place}`;
@@ -265,6 +253,7 @@ window.UI = (() => {
     $('btnNew').classList.toggle('soft', Boolean(scene));
     $('bookTile').textContent = `${seenCount()} / ${endIds.length}`;
     $('closetTile').textContent = `${unlockedSkins().length} / ${visibleSkins().length}`;
+    $('appsTile').textContent = `${(M.apps || []).length}개`;
     $('titleFoot').textContent = `${M.byline} · v${M.version}`;
     $('newsDot').hidden = Store.settings.seenNews === M.version;
   }
@@ -290,11 +279,12 @@ window.UI = (() => {
   function showApps() {
     modal({
       title: '은율이의 다른 앱',
+      wide: true,
       body: '<p class="hint">누르면 새 탭에서 열려요.</p>' +
-        `<ul class="app-list">${(M.apps || []).map((a) => `<li><a class="app-link" href="${esc(a.url)}" target="_blank" rel="noopener" style="--app: ${esc(a.color)}">` +
-          `<img class="app-icon" src="${esc(a.icon)}" width="52" height="52" alt="">` +
-          `<span><b>${esc(a.name)}</b><small>${esc(a.desc)}</small>${a.slow ? '<small class="slow">무료 서버라 처음 열 때 30초쯤 걸릴 수 있어요.</small>' : ''}</span>` +
-          '<span class="go" aria-hidden="true">↗</span></a></li>').join('')}</ul>`,
+        `<ul class="app-list">${(M.apps || []).map((a) => `<li><a class="app-link" href="${esc(a.url)}" target="_blank" rel="noopener">` +
+          `<img class="app-icon" src="${esc(a.icon)}" width="40" height="40" alt="" loading="lazy">` +
+          `<span><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></span>` +
+          '<svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 L16 8 M9.5 8 H16 V14.5"/></svg></a></li>').join('')}</ul>`,
     });
   }
   $('btnApps').addEventListener('click', () => { Sound.play('tap'); showApps(); });
@@ -312,7 +302,7 @@ window.UI = (() => {
       return `<li><button type="button" class="story-card" data-story="${s.id}" data-era="${s.id}">` +
         `<span class="story-art" aria-hidden="true"><span class="backdrop">${Art.scene(s.bg)}</span><span class="egg">${Art.egg(skin, { mood: 'brave' })}</span></span>` +
         '<span class="story-info">' +
-        `<span class="row"><span class="era-pill">${esc(storyLabel(s))}</span>${first && i === 0 ? '<span class="flag rec">처음이라면 여기부터</span>' : ''}` +
+        `<span class="row"><span class="era-mark">${esc(storyLabel(s))}</span>${first && i === 0 ? '<span class="flag rec">처음이라면 여기부터</span>' : ''}` +
         `${runId === s.id ? '<span class="flag">이어하는 중</span>' : ''}${done ? '<span class="flag done">진엔딩 달성</span>' : ''}</span>` +
         `<span class="story-title">${esc(s.title)}</span>` +
         `<span class="story-blurb">${esc(s.blurb)}</span>` +
@@ -332,8 +322,8 @@ window.UI = (() => {
       title: s.title,
       wide: true,
       body: `<div class="intro-art" data-era="${s.id}"><span class="backdrop" aria-hidden="true">${Art.scene(s.bg)}</span>` +
-        `<span class="egg" aria-hidden="true">${Art.egg(skin, { mood: 'brave' })}</span>` +
-        `<span class="era-pill">${esc(storyLabel(s))}</span></div>` +
+        `<span class="egg" aria-hidden="true">${Art.egg(skin, { mood: 'brave' })}</span></div>` +
+        `<p class="intro-cap era-mark" data-era="${s.id}">${esc(storyLabel(s))}</p>` +
         `<div class="intro-text">${s.intro.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` +
         `<p class="intro-goal"><b>목표</b> ${esc(s.goal)}</p>`,
       actions: [{ label: '다른 이야기' }, { label: '모험 시작!', primary: true, run: start }],
@@ -352,7 +342,7 @@ window.UI = (() => {
     $('book').dataset.era = s.id;
     $('bookFill').style.width = (got / ids.length) * 100 + '%';
     $('bookCount').textContent = `${got} / ${ids.length}`;
-    $('bookTitle').textContent = `${storyLabel(s)} 「${s.title}」`;
+    $('bookTitle').textContent = s.title;
     const sceneIds = Object.keys(S.scenes).filter((id) => !S.scenes[id].branch && S.scenes[id].story === s.id);
     const st = book.stats;
     $('bookStats').innerHTML =
@@ -366,17 +356,17 @@ window.UI = (() => {
       const rec = book.endings[id];
       if (!rec && window.App.admin) {
         return `<li class="book-card peek" data-kind="${e.kind}"><span class="thumb egg">${endingArt(e)}</span>` +
-          `<span class="meta"><span class="no">엔딩 ${pad(i + 1)} · 아직 안 봄</span><span class="nm">${esc(e.title)}</span>` +
-          `<span class="kd">${KIND[e.kind]} · 관리자 열람</span><button type="button" class="hint-btn" data-detail="${id}">글 읽기</button></span></li>`;
+          `<span class="meta"><span class="nm"><span class="no">${pad(i + 1)}</span>${esc(e.title)}</span><span class="kd">${KIND[e.kind]} · 아직 안 봄 (관리자 열람)</span></span>` +
+          `<button type="button" class="hint-btn" data-detail="${id}">글 읽기</button></li>`;
       }
       if (!rec) {
         return `<li class="book-card"><span class="thumb egg">${Art.mystery()}</span>` +
-          `<span class="meta"><span class="no">엔딩 ${pad(i + 1)}</span><span class="nm">???</span>` +
-          `<button type="button" class="hint-btn" data-hint="${id}">힌트 보기</button></span></li>`;
+          `<span class="meta"><span class="nm"><span class="no">${pad(i + 1)}</span>???</span></span>` +
+          `<button type="button" class="hint-btn" data-hint="${id}">힌트 보기</button></li>`;
       }
       return `<li class="book-card got" data-kind="${e.kind}"><span class="thumb egg">${endingArt(e)}</span>` +
-        `<span class="meta"><span class="no">엔딩 ${pad(i + 1)} · ${rec.n}번 봄</span><span class="nm">${esc(e.title)}</span>` +
-        `<span class="kd">${KIND[e.kind]}</span><button type="button" class="hint-btn" data-detail="${id}">다시 읽기</button></span></li>`;
+        `<span class="meta"><span class="nm"><span class="no">${pad(i + 1)}</span>${esc(e.title)}</span><span class="kd">${KIND[e.kind]} · ${rec.n}번 봄</span></span>` +
+        `<button type="button" class="hint-btn" data-detail="${id}">다시 읽기</button></li>`;
     }).join('');
     renderHistory(s);
   }
@@ -388,7 +378,7 @@ window.UI = (() => {
   function renderHistory(s) {
     const list = Store.history().filter((h) => h.story === s.id && S.endings[h.ending]);
     const route = (places) => (places.length > 6 ? [...places.slice(0, 3), '…', ...places.slice(-2)] : places).map(esc).join(' → ');
-    $('bookHistory').innerHTML = '<h3>지난 모험 <small>이 기기에 남은 최근 기록</small></h3>' + (list.length
+    $('bookHistory').innerHTML = '<h3 class="sec-title">지난 모험 <small>이 기기에 남은 최근 기록</small></h3>' + (list.length
       ? `<ol class="history-list">${list.map((h) => {
         const e = S.endings[h.ending];
         return `<li data-kind="${e.kind}"><span class="when">${when(h.at)}</span><b>${esc(e.title)}</b><span class="kd">${KIND[e.kind]}</span>` +
@@ -521,7 +511,7 @@ window.UI = (() => {
         return `<div class="set-row"><label class="toggle" for="set-${s.key}"><span class="set-name">${s.name}</span>` +
           `<input type="checkbox" id="set-${s.key}" name="${s.key}"${st[s.key] ? ' checked' : ''}></label>${desc(s.desc)}</div>`;
       }
-      return `<div class="set-row"><label class="set-name" for="set-${s.key}">${s.name} <output id="volOut">${Math.round(st.volume * 100)}%</output></label>` +
+      return `<div class="set-row range"><label class="set-name" for="set-${s.key}">${s.name} <output id="volOut">${Math.round(st.volume * 100)}%</output></label>` +
         `<input type="range" id="set-${s.key}" name="${s.key}" min="0" max="1" step="0.05" value="${st.volume}"></div>`;
     };
     $('settingsForm').innerHTML = SETTINGS.map((s, i) =>

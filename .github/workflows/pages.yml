@@ -1,0 +1,37 @@
+# GitHub Pages 배포: main 브랜치에 푸시하면 게임 파일만 모아서 https://eunyool10.github.io/Egggame/ 에 올린다.
+# (README, 설정 파일, 서버 파일 등은 공개 사이트에 올리지 않는다)
+name: GitHub Pages 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 게임 파일만 모으기
+        run: |
+          mkdir -p dist
+          cp -r index.html manifest.webmanifest sw.js css js icons img dist/
+          touch dist/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

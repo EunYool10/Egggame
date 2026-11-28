@@ -1,6 +1,6 @@
 // 계란이의 모험 v3 — 아이템, 친구, 계란 스킨, 제작 크레딧
 window.META = {
-  version: '3.8.2',
+  version: '4.0.0',
 
   // 가방에 들어가는 아이템. shield: 금이 갈 충격을 한 번 막는다 (short는 상단 표시, block은 막았을 때 문장)
   items: {
@@ -122,10 +122,15 @@ window.META = {
 
   // 타이틀의 '은율이의 다른 앱 보기'에 나오는 앱 (새 탭에서 열린다). icon: 그 앱의 파비콘(img/apps에 복사해 둠), color: 파비콘에서 딴 색, slow: 무료 서버라 처음 열 때 느림
   apps: [
-    { name: '상큼 과일 아케이드 존', url: 'https://eunyool10.github.io/FruitArcade/', icon: 'img/apps/fruitarcade.png', color: '#f2456f', desc: '과일 메모리, 수박 게임, 과일 자르기… 오늘의 미션에 도전하는 과일 미니게임 모음.' },
-    { name: '논리 미궁: 대우의 열쇠', url: 'https://eunyool10.github.io/LogicMaze/', icon: 'img/apps/logicmaze.svg', color: '#b8924a', desc: '원래 명제의 대우를 골라 다섯 개의 방을 탈출하는 논리 퀴즈 게임.' },
-    { name: 'SchoolFix', url: 'https://schoolfix.onrender.com/', icon: 'img/apps/schoolfix.png', color: '#1d4ed8', slow: true, desc: '학교의 불편한 점과 시설 안전 문제를 신고하고 함께 고쳐 가는 서비스.' },
-    { name: 'AI Hub', url: 'https://eunyool10.github.io/AI-Hub-By-EunYool/', icon: 'img/apps/aihub.png', color: '#6a5cff', desc: '분야별로 정리한 AI 도구를 검색하고 비교하는 AI 도구 모음.' },
+    { name: '마지막 방', url: 'https://eunyool10.github.io/LastRoom/', icon: 'img/apps/lastroom.png', desc: '고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 1인칭 추리 게임.' },
+    { name: '상큼 과일 아케이드 존', url: 'https://eunyool10.github.io/FruitArcade/', icon: 'img/apps/fruitarcade.png', desc: '과일 메모리, 수박 게임, 과일 자르기… 오늘의 미션에 도전하는 과일 미니게임 모음.' },
+    { name: '논리 미궁: 대우의 열쇠', url: 'https://eunyool10.github.io/LogicMaze/', icon: 'img/apps/logicmaze.svg', desc: '원래 명제의 대우를 골라 다섯 개의 방을 탈출하는 논리 퀴즈 게임.' },
+    { name: '한 해 뒤의 나에게', url: 'https://eunyool10.github.io/one-year-diary/', icon: 'img/apps/oneyear.svg', desc: '오늘의 한 문장을 남기면 꼭 일 년 뒤에 다시 읽을 수 있어요.' },
+    { name: 'AI Hub', url: 'https://eunyool10.github.io/AI-Hub-By-EunYool/', icon: 'img/apps/aihub.png', desc: '분야별로 정리한 AI 도구를 검색하고 비교하는 AI 도구 모음.' },
+    { name: 'AI 충격 감지 경보', url: 'https://eunyool10.github.io/KTAIContest-Submission/', icon: 'img/apps/ktai.svg', desc: '넘어지면 보호자에게 알려 주는 안드로이드 앱.' },
+    { name: '창의경영고 학사 달력', url: 'https://eunyool10.github.io/changui-academic-calendar/', icon: 'img/apps/calendar.svg', desc: '시험, 학교 일정, 휴일을 달력으로 한눈에.' },
+    { name: '창의경영고 분실물 센터', url: 'https://eunyool10.github.io/changui-lost-found/', icon: 'img/apps/lostfound.png', desc: '잃어버린 물건을 학교 안에서 같이 찾고, 앱 안에서 바로 채팅해요.' },
+    { name: '은율이의 링크 모아보기', url: 'https://eunyool10.github.io/link-collection/', icon: 'img/apps/links.svg', desc: '인스타그램, 디스코드, 깃허브를 한곳에.' },
   ],
 
   // 관리자(운영진) 계정: 'egggame:' + 소문자 이메일의 SHA-256 해시 (공개 저장소에 이메일을 그대로 두지 않으려고 해시만 둔다).

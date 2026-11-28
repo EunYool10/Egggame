@@ -6,14 +6,13 @@
 <link rel="icon" href="icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#cfe8f3">
+<meta name="theme-color" content="#e6eef2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f161c" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- @@PAGE-START@@ -->
 <title>계란이의 모험</title>
 <meta name="description" content="현대·고대·미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A·B·C 선택형 텍스트 어드벤처">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/game.css">
 <link rel="stylesheet" href="css/admin.css">
@@ -29,11 +28,13 @@
         <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="16" cy="16" r="4.5"/><path d="M16 3 v4 M16 25 v4 M3 16 h4 M25 16 h4 M6.8 6.8 l2.8 2.8 M22.4 22.4 l2.8 2.8 M6.8 25.2 l2.8 -2.8 M22.4 9.6 l2.8 -2.8"/></svg>
       </button>
     </header>
-    <div class="hero">
-      <div class="hero-bg" id="titleBackdrop"></div>
-      <div class="egg hero-egg" id="titleEgg"></div>
-      <div class="era-chips" aria-hidden="true"><span style="--i:0">현대</span><span style="--i:1">고대</span><span style="--i:2">미래</span></div>
-    </div>
+    <figure class="hero">
+      <div class="hero-plate">
+        <div class="hero-bg" id="titleBackdrop"></div>
+        <div class="egg hero-egg" id="titleEgg"></div>
+      </div>
+      <figcaption class="era-line" aria-hidden="true"><span style="--i:0">현대</span><span style="--i:1">고대</span><span style="--i:2">미래</span></figcaption>
+    </figure>
     <div class="logo-wrap">
       <h1 class="logo">계란이의 <em>모험</em></h1>
       <p class="tagline">현대·고대·미래, 세 시대의 계란이가 엄마 품을 찾아 떠나요. 고르는 길마다 결말이 달라져요.</p>
@@ -43,14 +44,14 @@
         <span>이어하기</span><small id="continueInfo"></small>
       </button>
       <button type="button" class="btn primary go" id="btnNew"><span>모험 시작</span><small>이야기 고르기</small></button>
-      <div class="tiles">
-        <button type="button" class="tile" id="btnBook"><span>엔딩 도감</span><small id="bookTile"></small></button>
-        <button type="button" class="tile" id="btnCloset"><span>계란 옷장</span><small id="closetTile"></small></button>
-        <button type="button" class="tile" id="btnHelp"><span>플레이 가이드</span><small>처음이라면</small></button>
-        <button type="button" class="tile" id="btnCredits"><span>만든 사람들</span><small>크레딧</small></button>
-      </div>
-      <button type="button" class="btn apps-btn" id="btnApps">은율이의 다른 앱 보기</button>
-      <button type="button" class="btn admin-btn" id="btnAdmin" hidden>관리자 뷰어</button>
+      <ul class="toc" aria-label="차례">
+        <li><button type="button" class="toc-row" id="btnBook"><span class="toc-name">엔딩 도감</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val" id="bookTile"></span></button></li>
+        <li><button type="button" class="toc-row" id="btnCloset"><span class="toc-name">계란 옷장</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val" id="closetTile"></span></button></li>
+        <li><button type="button" class="toc-row" id="btnHelp"><span class="toc-name">플레이 가이드</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val">처음이라면</span></button></li>
+        <li><button type="button" class="toc-row" id="btnCredits"><span class="toc-name">만든 사람들</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val">크레딧</span></button></li>
+        <li><button type="button" class="toc-row" id="btnApps"><span class="toc-name">은율이의 다른 앱</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val" id="appsTile"></span></button></li>
+        <li id="adminRow" hidden><button type="button" class="toc-row admin-row-btn" id="btnAdmin"><span class="toc-name">관리자 뷰어</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val">운영진</span></button></li>
+      </ul>
     </nav>
     <div class="title-foot">
       <span id="titleFoot"></span>
@@ -62,7 +63,7 @@
   <!-- 이야기 고르기 -->
   <section class="screen page" id="stories" hidden>
     <header class="page-head">
-      <button type="button" class="btn small back" data-back>← 뒤로</button>
+      <button type="button" class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 L8 12 L14.5 18.5"/></svg><span>뒤로</span></button>
       <h2>이야기 고르기</h2>
     </header>
     <p class="page-lead">어느 시대의 계란이가 되어 볼까요? 이야기마다 길도, 친구도, 결말도 달라요.</p>
@@ -72,13 +73,16 @@
   <!-- 이야기 진행 -->
   <section class="screen play-screen" id="play" hidden>
     <header class="hud">
-      <button type="button" class="icon-btn" id="btnPause" aria-label="메뉴 열기"><span aria-hidden="true">☰</span></button>
+      <button type="button" class="icon-btn" id="btnPause" aria-label="메뉴 열기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7 H20 M4 12 H20 M4 17 H20"/></svg>
+      </button>
       <div class="where">
-        <span class="chap" id="chap">1장</span>
+        <span class="chap"><b id="chap">1장</b><span class="pips" id="pips" role="img" aria-label="진행한 장"></span></span>
         <span class="place" id="place">냉장고 문 칸</span>
       </div>
       <button type="button" class="bag-btn" id="btnBag" aria-label="가방과 친구 보기">
-        가방 <b id="bagCount">0</b>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8.5 H19 L17.6 20 H6.4 Z"/><path d="M9 8.5 V7 a3 3 0 0 1 6 0 V8.5"/></svg>
+        <span>가방</span><b id="bagCount">0</b>
       </button>
       <div class="meters">
         <div class="meter" title="둥지에 도착하기 전에 20℃ 넘게 데워 두면 좋아요">
@@ -94,15 +98,16 @@
       </div>
     </header>
 
-    <div class="stage" id="stage">
+    <div class="play-art">
+    <figure class="plate stage" id="stage">
       <div class="backdrop" id="backdrop"></div>
-      <span class="stage-tag" id="stageTag"></span>
-      <span class="pips" id="pips" role="img" aria-label="진행한 장"></span>
       <div class="egg stage-egg" id="egg"></div>
       <div class="floaters" id="floaters" aria-hidden="true"></div>
-    </div>
+    </figure>
+    <p class="plate-cap" id="stageTag"></p>
 
     <p class="say" id="say" hidden></p>
+    </div>
     <div class="dialog" id="dialog">
       <div class="narr" id="text" aria-live="polite"></div>
       <span class="more" id="more" aria-hidden="true">▼</span>
@@ -111,8 +116,8 @@
 
     <footer class="play-foot">
       <div class="row">
-        <button type="button" class="btn small" id="btnUndo">한 걸음 되돌리기</button>
-        <button type="button" class="btn small" id="btnLog">지난 이야기</button>
+        <button type="button" class="link-btn" id="btnUndo">한 걸음 되돌리기</button>
+        <button type="button" class="link-btn" id="btnLog">지난 이야기</button>
       </div>
       <span class="saved" id="saved">자동 저장됨</span>
     </footer>
@@ -121,17 +126,14 @@
   <!-- 엔딩 -->
   <section class="screen end-screen" id="end" hidden>
     <div class="end-head">
-      <span class="kind" id="endKind"></span>
-      <div class="row center">
-        <span class="end-no" id="endNo"></span>
-        <span class="new" id="endNew">새로 발견!</span>
-      </div>
+      <p class="end-no"><span id="endNo"></span><span class="new" id="endNew">새로 발견</span></p>
       <h2 id="endTitle"></h2>
     </div>
-    <div class="stage end-stage">
+    <figure class="plate stage end-stage">
       <div class="backdrop" id="endBackdrop"></div>
       <div class="egg stage-egg" id="endArt"></div>
-    </div>
+      <span class="stamp" id="endKind"></span>
+    </figure>
     <p class="say" id="endSay" hidden></p>
     <div class="narr story" id="endText"></div>
     <div class="unlocks" id="endUnlocks" hidden></div>
@@ -146,20 +148,20 @@
         <button type="button" class="btn primary" id="btnRetry">이 이야기 다시</button>
         <button type="button" class="btn" id="btnEndStories">다른 이야기</button>
       </div>
-      <div class="end-tiles">
-        <button type="button" class="end-tile" id="btnEndUndo"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9 L5 15 L11 21"/><path d="M5 15 H19 a7 7 0 0 1 0 14 H15"/></svg><span>되돌리기</span><small>마지막 선택 전으로</small></button>
-        <button type="button" class="end-tile" id="btnShare"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="8" r="3.5"/><circle cx="9" cy="16" r="3.5"/><circle cx="23" cy="24" r="3.5"/><path d="M12 14 L20 10 M12 18 L20 22"/></svg><span>결과 공유</span><small>친구에게 자랑</small></button>
-        <button type="button" class="end-tile" id="btnEndBook"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 C8 4 12 4 16 6 V26 C12 24 8 24 4 26 Z M16 6 C20 4 24 4 28 6 V26 C24 24 20 24 16 26"/></svg><span>엔딩 도감</span><small>모은 엔딩</small></button>
-        <button type="button" class="end-tile" id="btnEndCredits"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4 l3.5 7.5 8 1 -6 5.5 1.6 8 -7.1 -4 -7.1 4 1.6 -8 -6 -5.5 8 -1 Z"/></svg><span>크레딧</span><small>만든 사람들</small></button>
+      <div class="toolbar">
+        <button type="button" class="tool" id="btnEndUndo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5 L4 11 L8.5 15.5"/><path d="M4 11 H14.5 a5 5 0 0 1 0 10 H11"/></svg><span>되돌리기</span></button>
+        <button type="button" class="tool" id="btnShare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="6" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18" r="2.6"/><path d="M8.8 10.8 L15.2 7.2 M8.8 13.2 L15.2 16.8"/></svg><span>결과 공유</span></button>
+        <button type="button" class="tool" id="btnEndBook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5 C6 3.6 9 3.6 12 5 V20 C9 18.6 6 18.6 3 20 Z M12 5 C15 3.6 18 3.6 21 5 V20 C18 18.6 15 18.6 12 20"/></svg><span>엔딩 도감</span></button>
+        <button type="button" class="tool" id="btnEndCredits"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20 c0.8-4 3.6-6 7-6 s6.2 2 7 6"/></svg><span>만든 사람들</span></button>
       </div>
-      <button type="button" class="foot-link end-home" id="btnEndTitle">타이틀로 돌아가기</button>
+      <button type="button" class="link-btn end-home" id="btnEndTitle">타이틀로 돌아가기</button>
     </div>
   </section>
 
   <!-- 엔딩 도감 -->
   <section class="screen page" id="book" hidden>
     <header class="page-head">
-      <button type="button" class="btn small back" data-back>← 뒤로</button>
+      <button type="button" class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 L8 12 L14.5 18.5"/></svg><span>뒤로</span></button>
       <h2>엔딩 도감</h2>
     </header>
     <div class="tabs" id="bookTabs" role="tablist" aria-label="이야기"></div>
@@ -178,7 +180,7 @@
   <!-- 계란 옷장 -->
   <section class="screen page" id="closet" hidden>
     <header class="page-head">
-      <button type="button" class="btn small back" data-back>← 뒤로</button>
+      <button type="button" class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 L8 12 L14.5 18.5"/></svg><span>뒤로</span></button>
       <h2>계란 옷장</h2>
     </header>
     <div class="closet-top">
@@ -196,7 +198,7 @@
   <!-- 설정 -->
   <section class="screen page" id="settings" hidden>
     <header class="page-head">
-      <button type="button" class="btn small back" data-back>← 뒤로</button>
+      <button type="button" class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 L8 12 L14.5 18.5"/></svg><span>뒤로</span></button>
       <h2>설정</h2>
     </header>
     <form class="settings" id="settingsForm"></form>
@@ -223,7 +225,7 @@
   <!-- 관리자 뷰어 (관리자 계정에만 보인다) -->
   <section class="screen page admin-page" id="admin" hidden>
     <header class="page-head">
-      <button type="button" class="btn small back" data-back>← 뒤로</button>
+      <button type="button" class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 L8 12 L14.5 18.5"/></svg><span>뒤로</span></button>
       <h2>관리자 뷰어</h2>
     </header>
     <p class="page-lead">관리자 계정에만 보여요. 여기서 바꾼 것은 지금 모험과 이 계정의 기록에 바로 반영돼요.</p>
