@@ -253,7 +253,6 @@ window.UI = (() => {
     $('btnNew').classList.toggle('soft', Boolean(scene));
     $('bookTile').textContent = `${seenCount()} / ${endIds.length}`;
     $('closetTile').textContent = `${unlockedSkins().length} / ${visibleSkins().length}`;
-    $('appsTile').textContent = `${(M.apps || []).length}개`;
     $('titleFoot').textContent = `${M.byline} · v${M.version}`;
     $('newsDot').hidden = Store.settings.seenNews === M.version;
   }
@@ -274,20 +273,6 @@ window.UI = (() => {
     $('newsDot').hidden = true;
   }
   $('btnNews').addEventListener('click', () => { Sound.play('tap'); showNews(); });
-
-  // ---------- 은율이의 다른 앱 ----------
-  function showApps() {
-    modal({
-      title: '은율이의 다른 앱',
-      wide: true,
-      body: '<p class="hint">누르면 새 탭에서 열려요.</p>' +
-        `<ul class="app-list">${(M.apps || []).map((a) => `<li><a class="app-link" href="${esc(a.url)}" target="_blank" rel="noopener">` +
-          `<img class="app-icon" src="${esc(a.icon)}" width="40" height="40" alt="" loading="lazy">` +
-          `<span><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></span>` +
-          '<svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 L16 8 M9.5 8 H16 V14.5"/></svg></a></li>').join('')}</ul>`,
-    });
-  }
-  $('btnApps').addEventListener('click', () => { Sound.play('tap'); showApps(); });
 
   // ---------- 이야기 고르기 ----------
   function renderStories() {

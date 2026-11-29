@@ -256,11 +256,11 @@ figure { margin: 0; }
   --t-book: #fff0c2; --c-book: #8a5a00;
   --t-closet: #fde2dd; --c-closet: #a8443a;
   --t-help: #d8ebf6; --c-help: #2a6690;
-  --t-apps: #daf0e2; --c-apps: #22764a;
   --t-admin: #ebe3fa; --c-admin: #6a48ab;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-columns: minmax(0, 112px);
+  justify-content: center;
   gap: 4px;
   margin: 6px 0 0;
   padding: 0;
@@ -269,12 +269,12 @@ figure { margin: 0; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .quick {
     --t-book: #3a3016; --c-book: #ffd76a; --t-closet: #3f2724; --c-closet: #ffa294; --t-help: #1c3442; --c-help: #8cc6ea;
-    --t-apps: #1d3a2b; --c-apps: #86dca8; --t-admin: #2e2748; --c-admin: #c3a9f5;
+    --t-admin: #2e2748; --c-admin: #c3a9f5;
   }
 }
 :root[data-theme="dark"] .quick {
   --t-book: #3a3016; --c-book: #ffd76a; --t-closet: #3f2724; --c-closet: #ffa294; --t-help: #1c3442; --c-help: #8cc6ea;
-  --t-apps: #1d3a2b; --c-apps: #86dca8; --t-admin: #2e2748; --c-admin: #c3a9f5;
+  --t-admin: #2e2748; --c-admin: #c3a9f5;
 }
 .quick-btn {
   display: flex;
@@ -305,7 +305,6 @@ figure { margin: 0; }
 .b-book { --t: var(--t-book); --c: var(--c-book); }
 .b-closet { --t: var(--t-closet); --c: var(--c-closet); }
 .b-help { --t: var(--t-help); --c: var(--c-help); }
-.b-apps { --t: var(--t-apps); --c: var(--c-apps); }
 .b-admin { --t: var(--t-admin); --c: var(--c-admin); }
 .q-name { font-size: 0.86rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .quick-btn small { font-size: 0.74rem; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -326,23 +325,6 @@ figure { margin: 0; }
 .news-old summary { cursor: pointer; color: var(--muted); }
 .news-old .news-item { margin-top: 12px; }
 .install-steps { display: grid; gap: 6px; margin: 0; padding-left: 22px; line-height: 1.6; }
-/* 은율이의 다른 앱: 아이콘 · 이름과 설명 · 화살표 */
-.app-list { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
-.app-list li { border-bottom: 1px solid var(--line); }
-.app-link {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 4px;
-  color: var(--ink);
-  text-decoration: none;
-}
-.app-link:hover { background: var(--paper-2); }
-.app-link .app-icon { display: block; width: 40px; height: 40px; border-radius: 9px; object-fit: cover; }
-.app-link b { display: block; font-size: 0.98rem; line-height: 1.35; }
-.app-link small { display: block; margin-top: 1px; font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
-.app-link .go { width: 18px; height: 18px; color: var(--faint); }
 
 /* ---------- 쪽 화면 (이야기 고르기, 도감, 옷장, 설정) ---------- */
 .page { gap: 18px; }
