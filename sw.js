@@ -1,7 +1,7 @@
 // 계란이의 모험 — 서비스 워커 (앱으로 설치, 오프라인 플레이)
 // 같은 사이트의 파일은 '인터넷 먼저': 연결되어 있으면 늘 새 파일을 받고, 받은 것을 저장해 둔다.
 // 연결이 끊기면 저장해 둔 파일로 연다. 다른 사이트(로그인, 글꼴)는 건드리지 않는다.
-const CACHE = 'egggame-v3';
+const CACHE = 'egggame-v4';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/game.css', './css/admin.css',
