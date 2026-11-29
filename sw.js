@@ -1,7 +1,8 @@
 // 계란이의 모험 — 서비스 워커 (앱으로 설치, 오프라인 플레이)
-// 같은 사이트의 파일은 '인터넷 먼저': 연결되어 있으면 늘 새 파일을 받고, 받은 것을 저장해 둔다.
+// 같은 사이트의 파일은 '인터넷 먼저': 연결되어 있으면 늘 서버에 확인해서 새 파일을 받고, 받은 것을 저장해 둔다.
+// (GitHub Pages는 파일을 10분 동안 브라우저에 맡겨 두라고 하므로, 그 사이 새 화면과 옛 스크립트가 섞이지 않게 'no-cache'로 확인한다)
 // 연결이 끊기면 저장해 둔 파일로 연다. 다른 사이트(로그인, 글꼴)는 건드리지 않는다.
-const CACHE = 'egggame-v4';
+const CACHE = 'egggame-v5';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/game.css', './css/admin.css',
@@ -31,7 +32,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(req)
+  // 페이지 이동 요청은 옵션을 붙여 다시 만들 수 없어서 주소로 부른다
+  const fresh = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req, { cache: 'no-cache' });
+  event.respondWith(fresh
     .then((res) => {
       // 정상 응답만 저장한다 (없는 주소의 404를 오프라인 화면으로 쓰지 않게)
       if (res.ok && res.type === 'basic') {

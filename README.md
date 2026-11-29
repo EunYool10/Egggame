@@ -86,6 +86,8 @@ node -e "console.log(require('crypto').createHash('sha256').update('egggame:' + 
 
 main 브랜치에 푸시하면 `.github/workflows/pages.yml`이 게임 파일(`index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `icons/`, `img/`)만 모아 GitHub Pages에 올립니다. 1~2분 뒤 반영되고, 서버가 잠들지 않아 바로 열립니다. 게임에 새 루트 파일을 추가하면 워크플로의 복사 목록에도 넣어 주세요.
 
+버전을 올릴 때는 `js/meta.js`의 `version`, `js/news.js` 맨 위 항목과 함께 `index.html`의 css·js 주소 뒤 `?v=` 꼬리표도 같은 버전으로 바꿉니다. GitHub Pages는 파일을 10분 동안 브라우저에 맡겨 두기 때문에, 꼬리표를 안 바꾸면 새 화면과 옛 스크립트가 섞여 화면이 비어 보일 수 있습니다.
+
 내 컴퓨터에서 확인할 때는 `npm start`(`server.mjs`, 의존성 없는 정적 파일 서버)로 띄우고 http://localhost:3000 을 엽니다. `render.yaml`은 예전 Render 배포 설정으로, 지금은 쓰지 않습니다.
 
 ## 게임 방법
