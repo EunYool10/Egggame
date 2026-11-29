@@ -33,29 +33,28 @@
         <div class="hero-bg" id="titleBackdrop"></div>
         <div class="egg hero-egg" id="titleEgg"></div>
       </div>
-      <figcaption class="era-line" aria-hidden="true"><span style="--i:0">현대</span><span style="--i:1">고대</span><span style="--i:2">미래</span></figcaption>
     </figure>
     <div class="logo-wrap">
       <h1 class="logo">계란이의 <em>모험</em></h1>
-      <p class="tagline">현대·고대·미래, 세 시대의 계란이가 엄마 품을 찾아 떠나요. 고르는 길마다 결말이 달라져요.</p>
+      <p class="tagline">엄마 품을 찾아 떠나는 작은 계란이 이야기</p>
     </div>
     <nav class="menu" aria-label="메인 메뉴">
       <button type="button" class="btn primary go" id="btnContinue" hidden>
         <span>이어하기</span><small id="continueInfo"></small>
       </button>
-      <button type="button" class="btn primary go" id="btnNew"><span>모험 시작</span><small>이야기 고르기</small></button>
-      <ul class="toc" aria-label="차례">
-        <li><button type="button" class="toc-row" id="btnBook"><span class="toc-name">엔딩 도감</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val" id="bookTile"></span></button></li>
-        <li><button type="button" class="toc-row" id="btnCloset"><span class="toc-name">계란 옷장</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val" id="closetTile"></span></button></li>
-        <li><button type="button" class="toc-row" id="btnHelp"><span class="toc-name">플레이 가이드</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val">처음이라면</span></button></li>
-        <li><button type="button" class="toc-row" id="btnCredits"><span class="toc-name">만든 사람들</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val">크레딧</span></button></li>
-        <li><button type="button" class="toc-row" id="btnApps"><span class="toc-name">은율이의 다른 앱</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val" id="appsTile"></span></button></li>
-        <li id="adminRow" hidden><button type="button" class="toc-row admin-row-btn" id="btnAdmin"><span class="toc-name">관리자 뷰어</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-val">운영진</span></button></li>
+      <button type="button" class="btn primary go" id="btnNew"><span>모험 시작</span></button>
+      <ul class="quick">
+        <li><button type="button" class="quick-btn" id="btnBook"><span class="blob b-book" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.8 C10 5.3 7 5 4 5.8 V18.3 C7 17.5 10 17.8 12 19.3 C14 17.8 17 17.5 20 18.3 V5.8 C17 5 14 5.3 12 6.8 Z M12 6.8 V19.3"/></svg></span><span class="q-name">엔딩 도감</span><small id="bookTile"></small></button></li>
+        <li><button type="button" class="quick-btn" id="btnCloset"><span class="blob b-closet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 6.6 a1.9 1.9 0 1 1 2.6 1.8 c-.5.2 -.8.6 -.8 1.1 V10 L4 15.6 c-.8.6 -.4 1.9 .6 1.9 H19.4 c1 0 1.4 -1.3 .6 -1.9 L12 10"/></svg></span><span class="q-name">계란 옷장</span><small id="closetTile"></small></button></li>
+        <li><button type="button" class="quick-btn" id="btnHelp"><span class="blob b-help" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6 a2.4 2.4 0 1 1 3.4 2.2 c-.6.3 -1 .8 -1 1.5 V14"/><path d="M12 16.9 v.1"/></svg></span><span class="q-name">하는 법</span><small>처음이라면</small></button></li>
+        <li><button type="button" class="quick-btn" id="btnApps"><span class="blob b-apps" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4.5" y="4.5" width="6" height="6" rx="2"/><rect x="13.5" y="4.5" width="6" height="6" rx="2"/><rect x="4.5" y="13.5" width="6" height="6" rx="2"/><rect x="13.5" y="13.5" width="6" height="6" rx="2"/></svg></span><span class="q-name">다른 앱</span><small id="appsTile"></small></button></li>
+        <li id="adminRow" hidden><button type="button" class="quick-btn" id="btnAdmin"><span class="blob b-admin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5 L19 6.3 V11 C19 15.4 16.1 18.8 12 20.5 C7.9 18.8 5 15.4 5 11 V6.3 Z"/></svg></span><span class="q-name">관리자</span><small>운영진</small></button></li>
       </ul>
     </nav>
     <div class="title-foot">
       <span id="titleFoot"></span>
       <button type="button" class="foot-link" id="btnNews">새 소식<i class="new-dot" id="newsDot" hidden>NEW</i></button>
+      <button type="button" class="foot-link" id="btnCredits">만든 사람들</button>
       <button type="button" class="foot-link" id="btnInstall" hidden>앱으로 설치</button>
     </div>
   </section>
