@@ -139,6 +139,19 @@ service cloud.firestore {
       allow delete: if isOwner(userId);
     }
 
+    // 골목 뽑기방 (EunYool10/GolmokClaw) cloud save: one document per signed-in player, owner only.
+    // The game sends its own record code (save), when it changed (t) and the game version (ver).
+    match /golmok/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['save', 't', 'ver'])
+        && request.resource.data.save is string
+        && request.resource.data.save.size() <= 300000
+        && request.resource.data.t is number
+        && request.resource.data.ver is string
+        && request.resource.data.ver.size() <= 20;
+    }
+
     // Everything else is denied by default.
   }
 }
