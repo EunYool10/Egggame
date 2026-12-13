@@ -156,5 +156,6 @@ window.META = {
     { role: '특별히 고마운 분', names: ['끝까지 함께해 준 당신'] },
     { role: '특별히 고마운 분', names: ['이번 작품을 준비한 은율입니다. 플레이 해주셔서 감사합니다.'] },
   ],
-  copyright: '© 2026 계란이의 모험 · v3.8.1',
+  // 버전은 위의 version을 그대로 따라간다
+  get copyright() { return `© 2026 계란이의 모험 · v${this.version}`; },
 };
