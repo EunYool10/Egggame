@@ -550,8 +550,44 @@ window.UI = (() => {
     roll.style.animation = 'none';
     void roll.offsetWidth; // 애니메이션을 처음부터 다시 튼다
     roll.style.animation = '';
+    $('creditsHint').hidden = reduceMotion();
+    rollSpeed(false);
   }
   $('btnCreditsReplay').addEventListener('click', renderCredits);
+
+  // 크레딧을 길게 누르는 동안(마우스, 손가락, 스페이스 키) 빨리 넘긴다.
+  const ROLL_FAST = 4;
+  const ROLL_HOLD = 200; // 이보다 짧게 누르면 그냥 톡 친 것으로 본다 (ms)
+  let rollTimer = 0;
+  let rollFast = false;
+  function rollSpeed(fast) {
+    clearTimeout(rollTimer);
+    const roll = $('creditsRoll');
+    const anim = roll.getAnimations ? roll.getAnimations()[0] : null;
+    rollFast = Boolean(fast && anim && anim.playState === 'running');
+    if (anim) anim.updatePlaybackRate(rollFast ? ROLL_FAST : 1);
+    $('creditsHint').textContent = rollFast ? `${ROLL_FAST}배속으로 넘기는 중` : `길게 누르면 ${ROLL_FAST}배속으로 넘어가요`;
+  }
+  const rolling = () => current === 'credits' && !$('creditsWindow').classList.contains('still');
+  const creditsWindow = $('creditsWindow');
+  creditsWindow.addEventListener('pointerdown', (ev) => {
+    if (!rolling() || !ev.isPrimary || ev.button !== 0) return;
+    creditsWindow.setPointerCapture(ev.pointerId); // 창 밖으로 나가서 떼도 원래 속도로 돌아온다
+    clearTimeout(rollTimer);
+    rollTimer = setTimeout(() => rollSpeed(true), ROLL_HOLD);
+  });
+  ['pointerup', 'pointercancel'].forEach((type) => creditsWindow.addEventListener(type, () => rollSpeed(false)));
+  // 빨리 넘기는 중에 손가락이 조금 움직여도 페이지가 스크롤되며 끊기지 않게 한다
+  creditsWindow.addEventListener('touchmove', (ev) => { if (rollFast && ev.cancelable) ev.preventDefault(); }, { passive: false });
+  // 휴대폰에서 길게 누를 때 뜨는 메뉴(그림 저장 등)를 막는다
+  creditsWindow.addEventListener('contextmenu', (ev) => { if (rolling()) ev.preventDefault(); });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== ' ' || !rolling() || !$('modal').hidden || ev.target.closest('button')) return;
+    ev.preventDefault();
+    if (!ev.repeat) rollSpeed(true);
+  });
+  document.addEventListener('keyup', (ev) => { if (ev.key === ' ' && rollFast) rollSpeed(false); });
+  window.addEventListener('blur', () => { if (rollFast) rollSpeed(false); });
 
   document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => { Sound.play('tap'); back(); }));
 
