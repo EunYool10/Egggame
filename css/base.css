@@ -628,6 +628,9 @@ figure { margin: 0; }
 .credits-window::before { top: 0; background: linear-gradient(var(--paper), transparent); }
 .credits-window::after { bottom: 0; background: linear-gradient(transparent, var(--paper)); }
 .credits-roll { position: absolute; top: 100%; left: 0; right: 0; display: grid; gap: 30px; padding: 24px 20px; text-align: center; animation: roll 45s linear forwards; }
+.credits-window:not(.still) { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.credits-window:not(.still) img { pointer-events: none; }
+.credits-hint { margin: 10px 0 0; text-align: center; }
 .credits-window.still { overflow: auto; }
 .credits-window.still .credits-roll { position: static; animation: none; }
 @keyframes roll { to { transform: translateY(calc(-100% - var(--win))); } }
